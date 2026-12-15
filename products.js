@@ -4,7 +4,7 @@ let allProducts = [];
 // Category pages (women.html, men.html) now live one folder deeper, so the link to the product detail page needs an
 // extra "../" when generated from there.
 const isCategoryPage = window.location.pathname.includes("/category/");
-const PRODUCT_PAGE_URL = isCategoryPage ? "../product.html" : "product.html";
+const PRODUCT_PAGE_URL = isCategoryPage ? "../product/index.html" : "product/index.html";
 
 // Returns the price the customer actually pays:
 // the sale price if the product is on sale, otherwise the normal price.
