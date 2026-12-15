@@ -1292,12 +1292,14 @@ footer {
     max-width: 560px;
 }
 
-.checkout-form h3,
-.card-details h3 {
+.checkout-form h2,
+.card-details h2 {
     font-size: 18px;
     font-weight: 500;
     color: black;
     padding-bottom: 24px;
+    margin-bottom: 0;
+    text-shadow: none;
 }
 
 .details-form {
@@ -1469,6 +1471,10 @@ footer {
     font-weight: bold;
 }
 
+.order-total h3 {
+    font-size: 1em;
+}
+
 .total-price {
     display: flex;
     gap: 16px;
@@ -1623,10 +1629,12 @@ footer {
     align-items: center;
 }
 
-.step-summary-header h3 {
+.step-summary-header h2 {
     font-size: 14px;
     font-weight: bold;
     padding-bottom: 0;
+    margin-bottom: 0;
+    text-shadow: none;
 }
 
 .step-summary p {
@@ -2357,8 +2365,8 @@ h1 {
     grid-template-columns: 1fr;
 }
 
-.checkout-form h3,
-.card-details h3 {
+.checkout-form h2,
+.card-details h2 {
     font-size: 16px;
     padding-bottom: 16px;
 }

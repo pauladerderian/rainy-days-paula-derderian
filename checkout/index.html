@@ -117,7 +117,7 @@
         <!-- STEP 1: SHIPPING -->
         <form class="checkout-step active" id="step-1" data-step="1" novalidate>
             <section class="personal-details">
-                <h3>Enter your details</h3>
+                <h2>Enter your details</h2>
                 <div class="details-form">
                     <div class="form-group">
                         <label for="firstname">First Name (required field)</label>
@@ -157,7 +157,7 @@
                 </div>
             </section>
             <section class="shipping-method">
-                <h3>Shipping Method</h3>
+                <h2>Shipping Method</h2>
                 <div class="radio-group">
                     <input type="radio" id="posten" name="shipping" value="49" data-label="Posten (2-3 business days)" required>
                     <label for="posten">Posten (2-3 business days) €49</label>
@@ -176,14 +176,14 @@
         <form class="checkout-step" id="step-2" data-step="2" novalidate>
             <section class="step-summary">
                 <div class="step-summary-header">
-                    <h3>Shipping to</h3>
+                    <h2>Shipping to</h2>
                     <button type="button" class="btn-edit" data-goto="1">Edit</button>
                 </div>
                 <p id="shipping-summary-text"></p>
             </section>
 
             <section class="payment-method">
-                <h3>Payment Method</h3>
+                <h2>Payment Method</h2>
                 <div class="radio-group">
                     <input type="radio" id="card" name="payment" value="card" checked>
                     <label for="card">Debit Card/Credit Card</label>
@@ -191,7 +191,7 @@
             </section>
 
             <section class="card-details">
-                <h3>Card Details</h3>
+                <h2>Card Details</h2>
                 <div class="form-group">
                     <label for="card-name">Name on the card (required)</label>
                     <input type="text" id="card-name" required>
@@ -226,7 +226,7 @@
         <div class="checkout-step" id="step-3" data-step="3">
             <section class="step-summary">
                 <div class="step-summary-header">
-                    <h3>Shipping to</h3>
+                    <h2>Shipping to</h2>
                     <button type="button" class="btn-edit" data-goto="1">Edit</button>
                 </div>
                 <p id="review-shipping-text"></p>
@@ -234,7 +234,7 @@
 
             <section class="step-summary">
                 <div class="step-summary-header">
-                    <h3>Payment</h3>
+                    <h2>Payment</h2>
                     <button type="button" class="btn-edit" data-goto="2">Edit</button>
                 </div>
                 <p id="review-payment-text"></p>
@@ -263,7 +263,7 @@
                     <p id="summary-shipping">—</p>
                 </div>
                 <div class="order-row order-total">
-                    <h2>TOTAL</h2>
+                    <h3>TOTAL</h3>
                     <div class="total-price">
                         <p id="summary-total">€0</p>
                     </div>
