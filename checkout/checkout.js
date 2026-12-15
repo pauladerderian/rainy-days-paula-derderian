@@ -50,13 +50,13 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         // The promo code box only shows during the Payment step.
-        if (promoBox) promoBox.style.display = stepNumber === 2 ? "flex" : "none";
+        if (promoBox) promoBox.classList.toggle("is-hidden", stepNumber !== 2);
 
         window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     // Sync the promo box to the step that's active on page load (Shipping).
-    if (promoBox) promoBox.style.display = "none";
+    if (promoBox) promoBox.classList.add("is-hidden");
 
     document.querySelectorAll(".step-continue").forEach((button) => {
         button.addEventListener("click", () => {

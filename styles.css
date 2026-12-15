@@ -1499,6 +1499,10 @@ footer {
     margin-top: 40px;
 }
 
+.promo-code.is-hidden {
+    display: none;
+}
+
 .input-code {
     display: flex;
     width: 50%;
