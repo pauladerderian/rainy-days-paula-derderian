@@ -300,12 +300,14 @@ header {
     display: flex;
     gap: 24px;
     align-items: flex-start;
+        padding-bottom: 16px;
+    border-bottom: 1px solid #E0E0E0;
 }
 
 .cart-item img {
     width: 90px;
     height: 110px;
-    object-fit: contain;
+    object-fit: cover;
     border-radius: 8px;
     flex-shrink: 0;
 }
