@@ -28,6 +28,7 @@
     font-style: normal;
 }
 
+
 /* ==== BASE ==== */
 
 * {
@@ -72,6 +73,12 @@ ul { list-style: none; }
 li { white-space: nowrap; }
 
 input::placeholder { color: #494C4D50; }
+
+/* Visible focus for keyboard navigation */
+:focus-visible {
+    outline: 3px solid #516E81;
+    outline-offset: 3px;
+}
 
 /* ==== TYPOGRAPHY ==== */
 
@@ -710,7 +717,6 @@ footer {
     background-color: white;
     font-family: inherit;
     font-size: 14px;
-    outline: none;
 }
 
 .footer-socials {
@@ -962,7 +968,6 @@ footer {
     font-family: inherit;
     font-size: 16px;
     color: #1E1E1E;
-    outline: none;
     cursor: pointer;
     transition: border-color 0.2s;
     appearance: none;
@@ -1048,7 +1053,6 @@ footer {
     border-radius: 8px;
     font-family: inherit;
     font-size: 16px;
-    outline: none;
 }
 
 .coming-soon-gear p,
@@ -1323,7 +1327,6 @@ footer {
     border-radius: 8px;
     font-family: inherit;
     font-size: 16px;
-    outline: none;
     width: 100%;
 }
 
@@ -1333,7 +1336,6 @@ footer {
     border-radius: 8px;
     font-family: inherit;
     font-size: 16px;
-    outline: none;
     width: 100%;
     resize: vertical;
 }
@@ -1503,7 +1505,6 @@ footer {
     border-radius:  8px 0 0 8px;
     font-family: inherit;
     font-size: 14px;
-    outline: none;
 }
 
 .checkout-sidebar .purchase-information {
