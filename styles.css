@@ -617,7 +617,7 @@ footer {
     width: auto;
 }
 
-.footer-brand h3 {
+.footer-brand .footer-tagline {
     font-size: 38px;
     font-weight: bold;
     color: #516E81;
@@ -626,6 +626,10 @@ footer {
 .footer-logo-text {
     text-align: right;
     width: 40%;
+}
+
+.footer-logo-wrap {
+    display: inline-block;
 }
 
 .footer-logo-text span {
@@ -667,11 +671,12 @@ footer {
     min-width: 160px;
 }
 
-.footer-col h4 {
+.footer-col h2 {
     font-size: 16px;
     font-weight: bold;
     color: #1E1E1E;
     margin-bottom: 8px;
+    text-shadow: none;
 }
 
 .footer-col a {
@@ -1848,7 +1853,7 @@ footer { padding: 24px 24px 0 24px; }
 
 .footer-brand img { height: 48px; width: auto; }
 
-.footer-top h3 { font-size: 16px; }
+.footer-top .footer-tagline { font-size: 16px; }
 
 .footer-logo-text {
     width: 100%;
@@ -1891,7 +1896,7 @@ footer { padding: 24px 24px 0 24px; }
 
 .footer-col a { display: none; }
 
-.footer-col h4::after {
+.footer-col h2::after {
     content: "⌄";
     float: none;
     font-size: 20px;
