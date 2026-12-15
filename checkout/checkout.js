@@ -19,15 +19,15 @@ document.addEventListener("DOMContentLoaded", () => {
         return parseFloat(raw) || 0;
     }
 
-function updateTotals() {
-    const subtotal = getSubtotal();
-    shippingEl.textContent = shippingCost > 0 ? `€${shippingCost}` : "—";
-    totalEl.textContent = `€${(subtotal + shippingCost).toFixed(2)}`;
-}
+    function updateTotals() {
+        const subtotal = getSubtotal();
+        shippingEl.textContent = shippingCost > 0 ? `€${shippingCost}` : "—";
+        totalEl.textContent = `€${(subtotal + shippingCost).toFixed(2)}`;
+    }
 
-// Let products.js trigger a recalculation once it fills in the real
-// subtotal (its fetch finishes after this DOMContentLoaded already ran).
-window.refreshCheckoutTotals = updateTotals;
+    // Let products.js trigger a recalculation once it fills in the real
+    // subtotal (its fetch finishes after this DOMContentLoaded already ran).
+    window.refreshCheckoutTotals = updateTotals;
 
 
     document.querySelectorAll('input[name="shipping"]').forEach((radio) => {
