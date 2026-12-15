@@ -2423,6 +2423,7 @@ h1 {
 }
 
 /* Text for screen readers only, hidden on screen */
+.visually-hidden,
 .burger .visually-hidden {
     position: absolute;
     width: 1px;
