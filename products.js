@@ -286,7 +286,7 @@ function renderProductDetail(products) {
         product.gender === "Female" ? "women-product-page" : "men-product-page"
     );
 
-    document.title = product.title;
+    document.title = `${product.title} | RainyDays`;
 
     const image = document.getElementById("product-image");
     image.src = product.image.url;
