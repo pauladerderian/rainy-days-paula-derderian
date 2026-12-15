@@ -1,43 +1,3 @@
-Rainy Days
-
-A multi-page e-commerce website for an outdoor jacket brand, with dynamic product data, a shopping basket, and a full checkout flow.
-
-Built as a vocational school project for a front-end web development program.
-
-Description
-
-The Rainy Days website lets visitors browse jackets by gender/category, view detailed product pages, add items to a basket, and complete a multi-step checkout with a real, dynamically calculated order summary. All product data is fetched live from the Rainy Days API  and the basket persists across every page using localStorage.
-
-Built with:
-- HTML5
-- CSS3
-- Vanilla JavaScript (Fetch API, async/await)
-- No frameworks
-
-AI Log
-
-Tool used: Claude Date: September 3–15, 2026 
-Purpose: Helped understand JavaScript concepts and made sure I followed the brief (async/await API integration, product rendering, basket and cart logic, multi-step checkout, loading and error states), assisted with debugging, and helped restructure the site's category pages.
-
-Tool used: Claude 
-Date: September 3–15, 2026 
-Purpose: Generated the initial text content for the Terms and Conditions / Privacy Policy / Cookies / Return Policy / Shipping & Payments 
-
-Features
-
-- Dynamic product data fetched from the Rainy Days API (no hardcoded product data)
-- Vanilla JavaScript with async/await (no .then(), no frameworks)
-- Product filtering by gender/category
-- Product detail pages with size selection
-- Shopping basket with add/remove and quantity controls, persisted across pages via localStorage
-- Multi-step checkout (Shipping, Payment, Review) with a real, dynamically calculated order summary
-- Order confirmation page with a randomly generated order number
-- Loading indicators and graceful error handling on all - API calls and asynchronous actions
-- Mobile-first responsive design (mobile, tablet, desktop)
-- CSS-only burger menu with dropdown navigation
-- Semantic HTML5 structure
-- GitHub Pages deployment
-
 # Rainy Days
 
 ![Rainy Days homepage](images/readme-screenshot.webp)
@@ -77,9 +37,26 @@ Main features:
 - **About Us / Work With Us / Contact Us:** company pages
 - **Terms, Privacy, Cookies, Returns, Shipping & Payments:** info pages
 
+### Project structure
+
+```
+index.html             Homepage
+category/              Women and men product lists
+product/index.html     Product page
+checkout/              Checkout and order confirmation
+js/shared.js           Code used on every page (API, prices, basket, cart)
+js/home.js             Homepage products
+js/category.js         Women / men product lists
+js/product.js          Product page
+checkout/checkout.js   Checkout steps and order summary
+styles.css             All styles
+```
+
 ### Improvements (Portfolio 1)
 
-For my portfolio, I reviewed the project again, used my teacher's feedback and focused on valid code and accessibility:
+For my portfolio, I reviewed the project again, used my teachers' feedback and focused on valid code, accessibility and better JavaScript.
+
+**Cross Course Project (HTML & CSS):**
 
 - Fixed all HTML validation errors (35+ errors down to 0), for example a `div` inside a `label`
 - Fixed the heading hierarchy on all pages (no skipped levels)
@@ -90,7 +67,20 @@ For my portfolio, I reviewed the project again, used my teacher's feedback and f
 - Moved inline styles to the stylesheet
 - Fixed all CSS validation errors
 - Made page titles consistent
-- Removed unused images (~1.9 MB) and font files, and added a `.gitignore`
+- Gave product, cart and checkout images a consistent size and shape
+- Removed unused images, icons and font files, and added a `.gitignore`
+
+**JavaScript 1:**
+
+- Show sale prices (`discountedPrice` when `onSale` is true) on product cards, the product page, the cart and the checkout totals
+- Moved the product page to `/product/index.html` as required
+- Split the JavaScript into one file per page, with shared code in `js/shared.js`
+- Calculate the cart and checkout totals from the basket data instead of reading them from the page, and removed the `window.refreshCheckoutTotals` workaround
+- Separate error messages for "product not found" and "could not connect", with a "Try again" button
+- Added a CSS loading spinner
+- Removed hardcoded reviews and materials that were the same for every product
+- Replaced inline styles set by JavaScript with CSS classes
+- Improved the order summary layout and fixed inconsistent indentation in `checkout.js`
 
 ## Built With
 
@@ -98,7 +88,7 @@ For my portfolio, I reviewed the project again, used my teacher's feedback and f
 - CSS3
 - Vanilla JavaScript (Fetch API, async/await)
 - [Rainy Days API](https://docs.noroff.dev/docs/v2/e-commerce/rainy-days) (Noroff)
-- [Figma](https://www.figma.com/) for the design
+- [Figma](https://www.figma.com/design/VoJlLrrgbcAX10QokFaZHa/AW05CA.DERDERIAN.P.?node-id=201-752&t=5Ug88X5yspWXnJAT-1) for the design
 
 No frameworks or libraries were used.
 
@@ -134,3 +124,4 @@ This is a school project, so I'm not taking contributions. Feedback is very welc
 
 - My teachers at Noroff for their feedback.
 - AI use: I used Claude (September and December 2026) to help me understand JavaScript concepts, check my work against the brief, debug, and review the HTML and CSS for my portfolio improvements. I also used it to generate the first draft of the text for the legal and info pages (terms, privacy, cookies, returns, shipping).
+- I used Figma's AI agent to help organise the component library in my Figma file. All the design work, and the building of the website, is my own.
