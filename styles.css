@@ -1415,19 +1415,33 @@ footer {
     margin-bottom: 40px;
 }
 
+.order-items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
 .order-item {
     display: flex;
     gap: 16px;
     align-items: flex-start;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #E0E0E0;
 }
 
 .order-item img {
-    width: 100%;
-    height: auto;
-    max-height: 90px;
-    max-width: 70px;
+    width: 70px;
+    height: 90px;
+    flex-shrink: 0;
     object-fit: cover;
     border-radius: 8px;
+}
+
+.order-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
 }
 
 .order-item-details {

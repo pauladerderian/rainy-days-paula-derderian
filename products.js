@@ -169,10 +169,9 @@ function renderCheckoutSummary() {
                         <p><strong>QTY. ${item.quantity}</strong></p>
                         <p><strong>€${(getPrice(product) * item.quantity).toFixed(2)}</strong></p>
                     </div>
-                    <div class="order-item-row">
+                    <div class="order-item-info">
                         <p><strong>${product.title}</strong></p>
-                        <p>${product.gender.toUpperCase()}</p>
-                        <p>SIZE: ${item.size}</p>
+                        <p>${product.gender.toUpperCase()} · SIZE ${item.size}</p>
                     </div>
                 </div>
             `;
