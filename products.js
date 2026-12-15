@@ -6,6 +6,24 @@ let allProducts = [];
 const isCategoryPage = window.location.pathname.includes("/category/");
 const PRODUCT_PAGE_URL = isCategoryPage ? "../product.html" : "product.html";
 
+// Returns the price the customer actually pays:
+// the sale price if the product is on sale, otherwise the normal price.
+function getPrice(product) {
+    if (product.onSale) {
+        return product.discountedPrice;
+    }
+    return product.price;
+}
+
+// Returns the price as HTML, ready to show on the page.
+// If the product is on sale: old price crossed out + sale price.
+function formatPrice(product) {
+    if (product.onSale) {
+        return `<span class="price-old">€${product.price}</span> <span class="price-sale">€${product.discountedPrice}</span>`;
+    }
+    return `€${product.price}`;
+}
+
 async function getAllProducts() {
     const response = await fetch(PRODUCTS_API_URL);
 
@@ -38,7 +56,7 @@ function createProductCard(product) {
             <img src="${product.image.url}" alt="${product.image.alt}">
             <div class="product-title">
                 <h3>${product.title}</h3>
-                <p>€${product.price}</p>
+                <p>${formatPrice(product)}</p>
             </div>
             <div class="product-description">
                 <p>${product.description}</p>
@@ -67,7 +85,7 @@ function createCartItem(product, quantity, size) {
         <div class="cart-item-info">
             <div class="cart-item-top">
                 <p class="cart-item-name">${product.title}</p>
-                <p class="cart-item-price">€${product.price}</p>
+                <p class="cart-item-price">${formatPrice(product)}</p>
             </div>
             <p class="cart-item-size">Size: ${size}</p>
             <div class="cart-quantity">
@@ -110,7 +128,7 @@ function renderCartModal() {
         const cartItem = createCartItem(product, item.quantity, item.size);
         cartItemsList.appendChild(cartItem);
 
-        subtotal += product.price * item.quantity;
+        subtotal += getPrice(product) * item.quantity;
     });
 
     cartSubtotal.textContent = `€${subtotal.toFixed(2)}`;
@@ -149,7 +167,7 @@ function renderCheckoutSummary() {
                 <div class="order-item-details">
                     <div class="order-item-row">
                         <p><strong>QTY. ${item.quantity}</strong></p>
-                        <p><strong>€${(product.price * item.quantity).toFixed(2)}</strong></p>
+                        <p><strong>€${(getPrice(product) * item.quantity).toFixed(2)}</strong></p>
                     </div>
                     <div class="order-item-row">
                         <p><strong>${product.title}</strong></p>
@@ -161,7 +179,7 @@ function renderCheckoutSummary() {
 
             orderItemsList.appendChild(orderItem);
 
-            subtotal += product.price * item.quantity;
+            subtotal += getPrice(product) * item.quantity;
         });
 
         summarySubtotal.textContent = `€${subtotal.toFixed(2)}`;
@@ -276,7 +294,7 @@ function renderProductDetail(products) {
     image.alt = product.image.alt;
 
     document.getElementById("product-title").textContent = product.title;
-    document.getElementById("product-price").textContent = `€${product.price}`;
+    document.getElementById("product-price").innerHTML = formatPrice(product);
     document.getElementById("product-description").textContent = product.description;
 
     const sizeOptions = document.getElementById("size-options");

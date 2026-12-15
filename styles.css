@@ -2413,6 +2413,8 @@ h1 {
 
 }
 
+/* ===== PORTFOLIO IMPROVEMENTS ==== */
+
 /* Text for screen readers only, hidden on screen */
 .visually-hidden,
 .burger .visually-hidden {
@@ -2425,4 +2427,16 @@ h1 {
     clip-path: inset(50%);
     border: 0;
     white-space: nowrap;
+}
+
+/* Sale prices */
+.price-old {
+    text-decoration: line-through;
+    opacity: 0.6;
+    margin-right: 4px;
+}
+
+.price-sale {
+    color: #B3261E;
+    font-weight: bold;
 }
