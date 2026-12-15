@@ -2461,3 +2461,13 @@ h1 {
     color: #B3261E;
     font-weight: bold;
 }
+
+.error-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 40px 16px;
+    text-align: center;
+    width: 100%;
+}

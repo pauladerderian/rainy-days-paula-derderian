@@ -267,7 +267,12 @@ function renderProductsError(containerId) {
         return;
     }
 
-    container.innerHTML = `<li><p class="error-message">Something went wrong loading products. Please try again later.</p></li>`;
+    container.innerHTML = `
+    <li class="error-box">
+        <p class="error-message">We couldn't load the jackets. Please check your internet connection and try again.</p>
+        <button type="button" class="btn btn-retry">Try again</button>
+    </li>
+`;
 }
 
 const SIZE_ORDER = ["XS", "S", "M", "L", "XL", "XXL"];
@@ -278,7 +283,7 @@ function renderProductDetail(products) {
     const product = products.find((p) => p.id === productId);
 
     if (!product) {
-        renderProductDetailError();
+        renderProductDetailError("Sorry, we couldn't find this jacket. It may no longer be available.", false);
         return;
     }
 
@@ -329,14 +334,23 @@ function renderProductDetail(products) {
     });
 }
 
-function renderProductDetailError() {
+function renderProductDetailError(message, showRetry) {
     const main = document.querySelector(".product-page main");
 
     if (!main) {
         return;
     }
 
-    main.innerHTML = `<p class="error-message">Something went wrong loading this product. Please try again later.</p>`;
+    const button = showRetry
+        ? `<button type="button" class="btn btn-retry">Try again</button>`
+        : `<a href="../index.html" class="btn">Back to shop</a>`;
+
+    main.innerHTML = `
+        <div class="error-box">
+            <p class="error-message">${message}</p>
+            ${button}
+        </div>
+    `;
 }
 
 function getFeaturedProducts(products) {
@@ -454,7 +468,7 @@ async function initProducts() {
         }
 
         if (isProductPage) {
-            renderProductDetailError();
+            renderProductDetailError("We couldn't load this jacket. Please check your internet connection and try again.", true);
         }
     }
 
@@ -510,3 +524,10 @@ cartItemsList.addEventListener("click", (event) => {
 });
 
 updateCartCount();
+
+// "Try again" button on error messages: reloads the page to fetch the data again.
+document.addEventListener("click", (event) => {
+    if (event.target.closest(".btn-retry")) {
+        window.location.reload();
+    }
+});
