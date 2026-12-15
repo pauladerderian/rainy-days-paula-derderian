@@ -1209,11 +1209,13 @@ footer {
     padding-top: 24px;
 }
 
-.product-materials h3,
-.purchase-information h3,
-.size-selector h3 {
+.product-materials h2,
+.purchase-information h2,
+.size-selector h2 {
     font-size: 14px;
     font-weight: bold;
+    margin-bottom: 0;
+    text-shadow: none;
 }
 
 .product-materials ul,
