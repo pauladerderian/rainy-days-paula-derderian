@@ -13,6 +13,19 @@ const promoBox = document.getElementById("promo-code");
 
 let shippingCost = 0;
 
+// Returns the line total (price × quantity) as HTML.
+// If the product is on sale: original total crossed out + sale total.
+function formatLineTotal(product, quantity) {
+    const total = (getPrice(product) * quantity).toFixed(2);
+
+    if (product.onSale) {
+        const original = (product.price * quantity).toFixed(2);
+        return `<span class="price-old">€${original}</span> <span class="price-sale">€${total}</span>`;
+    }
+
+    return `€${total}`;
+}
+
 // ---- Order summary (sidebar) ----
 
 function renderOrderItems() {
@@ -39,7 +52,7 @@ function renderOrderItems() {
             <div class="order-item-details">
                 <div class="order-item-row">
                     <p><strong>QTY. ${item.quantity}</strong></p>
-                    <p><strong>€${(getPrice(product) * item.quantity).toFixed(2)}</strong></p>
+                    <p><strong>${formatLineTotal(product, item.quantity)}</strong></p>
                 </div>
                 <div class="order-item-info">
                     <p><strong>${product.title}</strong></p>
