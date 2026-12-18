@@ -116,7 +116,9 @@ This is a school project, so I'm not taking contributions. Feedback is very welc
 
 ## Contact
 
-[My portfolio](https://pauladerderian.com)
+[My front-end portfolio](https://pauladerderian.github.io/portfolio-paula-derderian/)
+
+[My UX/UI portfolio](https://pauladerderian.com)
 
 [My LinkedIn page](https://www.linkedin.com/in/pauladerderianjuarez/)
 
